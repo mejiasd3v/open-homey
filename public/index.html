@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>open-homey | Local control</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <form id="login" class="surface" autocomplete="off">
+      <p class="eyebrow">Local control</p>
+      <h1>open-homey</h1>
+      <label for="token">Server token</label>
+      <input id="token" type="password" required autocomplete="off" aria-describedby="hint">
+      <p id="hint">Use <code>OPEN_HOMEY_TOKEN</code> from your server. It stays in memory until you sign out or reload.</p>
+      <button>Connect</button>
+    </form>
+
+    <header id="bar" hidden>
+      <strong>open-homey</strong>
+      <button id="refresh" class="secondary">Refresh</button>
+      <button id="logout" class="quiet">Sign out</button>
+    </header>
+    <p id="error" role="alert"></p>
+    <p id="status" role="status"></p>
+
+    <div id="panel" hidden>
+      <section>
+        <h1>Virtual devices</h1>
+        <div id="zones"></div>
+      </section>
+      <div>
+        <form id="add" class="surface">
+          <h2>Add a virtual device</h2>
+          <label for="name">Name</label>
+          <input id="name" required pattern=".*\S.*" placeholder="Desk lamp">
+          <label for="type">Type</label>
+          <select id="type">
+            <option value="switch">Switch</option>
+            <option value="light">Light</option>
+          </select>
+          <label for="zone">Zone</label>
+          <select id="zone" required></select>
+          <button>Add device</button>
+        </form>
+        <section>
+          <h2>Classic Flows</h2>
+          <div id="flows"></div>
+          <details id="builder" hidden>
+            <summary>Create a Flow</summary>
+            <form id="new-flow" class="surface">
+              <label for="flow-name">Flow name</label>
+              <input id="flow-name" required pattern=".*\S.*" placeholder="Reading time">
+              <label for="when">When</label>
+              <select id="when" required></select>
+              <label for="then">Then</label>
+              <select id="then" required></select>
+              <div id="level" hidden>
+                <label for="percent">Brightness (%)</label>
+                <input id="percent" type="number" min="0" max="100" value="50">
+              </div>
+              <button>Save Flow</button>
+            </form>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+services:
+  open-homey:
+    build: .
+    environment:
+      OPEN_HOMEY_TOKEN: ${OPEN_HOMEY_TOKEN:?Set OPEN_HOMEY_TOKEN in .env}
+    ports:
+      - "127.0.0.1:4859:4859"
+    volumes:
+      - homey-data:/app/data
+    init: true
+volumes:
+  homey-data:

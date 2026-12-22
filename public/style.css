@@ -1,0 +1,110 @@
+:root {
+  font: 100%/1.5 system-ui, sans-serif;
+  color: #172e2b;
+  background: #f4f6f2;
+  --accent: #096551;
+  --muted: #516760;
+  --line: #dce5df;
+  accent-color: var(--accent);
+}
+
+* { box-sizing: border-box; }
+[hidden], #error:empty, #status:empty { display: none; }
+body, h1, h2, p { margin: 0; }
+main { width: min(100% - 2rem, 66rem); margin: auto; padding-bottom: 4rem; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); letter-spacing: -.045em; line-height: 1.2; }
+h2 { font-size: 1.15rem; letter-spacing: -.025em; margin: 1.75rem 0 .65rem; }
+p, .flow span, .brightness { color: var(--muted); font-size: .925rem; }
+strong, label { font-weight: 600; }
+
+.surface {
+  background: white;
+  border-radius: 1.15rem;
+  box-shadow: 0 0 0 1px #172e2b0d, 0 3px 8px #172e2b06, 0 12px 30px #172e2b04;
+}
+form { padding: clamp(1.25rem, 3vw, 1.75rem); }
+form h2 { margin: 0; }
+form button { margin-top: 1.5rem; width: 100%; }
+label { display: block; font-size: .9rem; margin: 1rem 0 .35rem; }
+input, select, button { font: inherit; color: inherit; border-radius: .6rem; }
+input:not([type=range]), select {
+  display: block;
+  width: 100%;
+  background: white;
+  padding: .65rem .8rem;
+  border: 1px solid #97ada5;
+}
+button {
+  background: var(--accent);
+  color: white;
+  font-size: .925rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, scale 100ms ease-out;
+}
+.secondary { background: #dbebe4; color: #104c40; }
+.quiet { background: transparent; color: var(--muted); }
+:focus-visible { outline: 3px solid #087c85; outline-offset: 3px; }
+:disabled { cursor: progress; opacity: .7; }
+@media (hover: hover) {
+  button:enabled:hover { background: #054b3d; }
+  .secondary:enabled:hover, .quiet:enabled:hover { background: #cbdfd7; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button:enabled:active { scale: .96; }
+}
+
+#login { margin: clamp(2rem, 15vh, 12rem) auto 0; max-width: 25rem; }
+.eyebrow { color: var(--accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+#login h1 { margin: .25rem 0 1.75rem; }
+#hint { font-size: .875rem; margin-top: .6rem; }
+#error { color: #952f21; background: #ffebe5; padding: 1rem; border-radius: .75rem; margin: 1rem auto; }
+#login:not([hidden]) ~ p { max-width: 25rem; margin: 1rem auto; }
+
+header, .row { display: flex; align-items: center; gap: .75rem; }
+header { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+header strong { margin-right: auto; letter-spacing: -.04em; font-size: 1.2rem; }
+#status { margin-top: .8rem; }
+#panel:not([hidden]) {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 32%);
+  gap: clamp(2rem, 6vw, 4rem);
+}
+.row { justify-content: space-between; }
+.row > :last-child { flex: none; }
+.device { padding: 1rem 1.25rem; }
+.flow { padding: .65rem 0; min-height: 4rem; }
+.flow small { display: block; color: var(--muted); }
+.flow .row { gap: .25rem; }
+.flow button { padding-inline: .65rem; }
+summary { color: var(--accent); cursor: pointer; font-weight: 600; padding-block: .8rem; }
+#new-flow > label:first-child { margin-top: 0; }
+#panel > * { min-width: 0; }
+.device .row strong:only-child { flex: 1; }
+.device + .device, .flow + .flow { border-top: 1px solid var(--line); }
+.power {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 5rem;
+  border-radius: 2rem;
+  padding: .5rem .75rem;
+}
+.power::before { content: ''; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: currentColor; }
+.power[aria-checked=true]::before { order: 1; }
+.power[aria-checked=false] { background: #e8eeea; color: #455951; }
+.power[aria-checked=false]:enabled:hover { background: #dce5df; }
+.brightness { margin-top: .5rem; }
+.brightness input { min-width: 0; flex: 1; margin: 0; height: 44px; cursor: pointer; }
+.brightness span { width: 3rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 46rem) {
+  #panel:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  header { gap: .25rem; }
+  header button { padding: .5rem; }
+  .device { padding: .85rem 1rem; }
+}
