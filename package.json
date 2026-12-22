@@ -1,0 +1,13 @@
+{
+  "name": "open-homey",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A self-hosted home automation server targeting Homey Pro compatibility",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.14" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
